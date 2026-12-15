@@ -113,7 +113,10 @@ export class Scene {
   }
 
   async loadCortadora(url, onProgress) {
-    const gltf = await new Promise((res, rej) => new GLTFLoader().load(url, res, e => e.total && onProgress?.(e.loaded / e.total), rej));
+    const loader = new GLTFLoader();
+    const gltf = url.startsWith('data:')
+      ? await new Promise((res, rej) => { const bin = atob(url.split(',')[1]), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); loader.parse(buf.buffer, '', res, rej); })
+      : await new Promise((res, rej) => loader.load(url, res, e => e.total && onProgress?.(e.loaded / e.total), rej));
     const root = gltf.scene;
     const R = this.rust;
     const bladeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#c8ccd2'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 40; i++) drawSplat(g, Math.random() * 256, 160 + Math.random() * 110, 12 + Math.random() * 24, .9); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
