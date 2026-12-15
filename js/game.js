@@ -60,22 +60,25 @@ export class Game {
   input(id, m) {
     const p = this.players.find(p => p.id === id);
     if (!p) return;
-    if (m.t === 'gest') return this.gesture(p, m.id);
+    if (m.t === 'gest') return this.gesture(p, m.id, m.target);
     if (m.t === 'finger' && this.phase === 'choose') return this.chooseFinger(p, m.i);
     if (m.t === 'in' && this.phase === 'play' && !p.out) this.onInput(p, m);
   }
 
-  gesture(p, gid) {
+  gesture(p, gid, target) {
     const g = GESTURES.find(g => g.id === gid);
     if (!g || canGesture(g, p.fingers)) return;
     const now = performance.now();
     if (now - (p.lastGest || 0) < 900) return;
     p.lastGest = now;
-    this.fx({ kind: 'gest', pid: p.id, id: gid });
+    if (!this.players.find(x => x.id === target && x.id !== p.id)) target = null;
+    this.fx({ kind: 'gest', pid: p.id, id: gid, target });
   }
   botGesture(p, prefer) {
     const opts = prefer.map(id => GESTURES.find(g => g.id === id)).filter(g => g && !canGesture(g, p.fingers));
-    if (opts.length) this.later(rnd(300, 1500), () => this.gesture(p, pick(opts).id));
+    const others = this.alive().filter(x => x !== p);
+    const target = this.losers?.includes(p.id) ? pick(others)?.id : (this.losers?.find(id => id !== p.id) || pick(others)?.id);
+    if (opts.length) this.later(rnd(300, 1500), () => this.gesture(p, pick(opts).id, target));
   }
 
   // ---------- flujo ----------

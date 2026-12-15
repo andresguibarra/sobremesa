@@ -1,9 +1,19 @@
 // Sonido sintetizado con WebAudio: no hay archivos que descargar.
 let ctx, master, noiseBuf;
+let muted = false;
+export function setMuted(m) { muted = m; if (master) master.gain.value = m ? 0 : 1; }
+export function isMuted() { return muted; }
 export function initAudio() {
-  if (ctx) { ctx.resume?.(); return; }
+  // En iPhone, con el teclado en silencio Web Audio no suena salvo que se pida modo "playback".
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
+  if (ctx) { if (ctx.state !== 'running') ctx.resume?.(); return; }
   try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
-  master = ctx.createGain(); master.gain.value = .7; master.connect(ctx.destination);
+  ctx.resume?.();
+  // truco para iOS viejos: un <audio> silencioso destraba la salida de sonido
+  try { const a = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA='); a.setAttribute('playsinline', ''); a.play().catch(() => { }); } catch { }
+  master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination);
+  const unlock = () => { if (ctx.state !== 'running') ctx.resume(); };
+  addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0); let b = 0;
   for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; d[i] = w; }

@@ -19,7 +19,7 @@ Juego web multijugador de mesa para 2 a 8 jugadores. Cada ronda es un minijuego 
 
 ### Gestos
 
-Teclas `1`–`0`, `Q`, `E`, `R`, `T`, `Y`, `U`, o el botón ✋. Cada gesto necesita ciertos dedos: sin el mayor no hay fuck you.
+Teclas `1`–`0`, `Q`, `E`, `R`, `T`, `Y`, `U`, o el botón de la mano. Arrastrá la pantalla para mirar alrededor: el gesto va dirigido al jugador que tengas en la mira. Cada gesto necesita ciertos dedos: sin el mayor no hay fuck you.
 
 ## Técnica
 
@@ -27,6 +27,12 @@ Teclas `1`–`0`, `Q`, `E`, `R`, `T`, `Y`, `U`, o el botón ✋. Cada gesto nece
 - Multijugador P2P con [PeerJS](https://peerjs.com): el navegador del anfitrión es el servidor. No hay que pagar ni mantener un servidor.
 - La Cortadora se arma con `tools/cortadora.py` en Blender (`python3 tools/cortadora.py assets` con el módulo `bpy`) y se exporta a `assets/cortadora.glb`.
 - Sonidos sintetizados con WebAudio. Texturas generadas en el navegador.
+
+## Créditos de modelos
+
+- Personajes: [Ultimate Animated Character Pack](https://quaternius.com) de Quaternius, CC0 (dominio público), en `assets/chars/`.
+- Mano: modelo `generic-hand` de [WebXR Input Profiles](https://github.com/immersive-web/webxr-input-profiles), licencia MIT (`assets/LICENSE-hand-MIT.txt`).
+- La Cortadora: modelada para este juego con `tools/cortadora.py`.
 
 ## Limitaciones conocidas
 

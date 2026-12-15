@@ -16,7 +16,7 @@ export const GESTURES = [
   { k: '7', id: 'loser', name: 'L de perdedor', pose: [1, 1, 0, 0, 0], need: [0, 1], anim: 'raise' },
   { k: '8', id: 'gun', name: 'Pistolita', pose: [1, 1, 1, 0, 0], need: [0, 1], anim: 'gun' },
   { k: '9', id: 'down', name: 'Pulgar abajo', pose: [1, 0, 0, 0, 0], need: [0], anim: 'thumbdown' },
-  { k: '0', id: 'up', name: 'Pulgar arriba', pose: [1, 0, 0, 0, 0], need: [0], anim: 'raise' },
+  { k: '0', id: 'up', name: 'Pulgar arriba', pose: [1, 0, 0, 0, 0], need: [0], anim: 'thumbup' },
   { k: 'q', id: 'horns', name: 'Cuernitos', pose: [0, 1, 0, 0, 1], need: [1, 4], anim: 'shake' },
   { k: 'e', id: 'bye', name: 'Chau chau', pose: [1, 1, 1, 1, 1], need: [], anim: 'wave' },
   { k: 'r', id: 'clap', name: 'Aplauso lento', pose: [1, 1, 1, 1, 1], need: [], anim: 'slap' },
@@ -34,7 +34,7 @@ export function canGesture(g, fingers) {
 }
 
 export const GAMES = {
-  ppt: { title: 'Piedra, papel o tijera', instr: 'Elegí antes de que se termine el tiempo. Pierde el que peor le va contra todos.' },
-  reflejo: { title: 'El Picoteador', instr: 'Cuando el punzón se ponga rojo, tocá lo más rápido que puedas. Si tocás antes o no tocás, perdés.' },
-  gallina: { title: 'El Botón Gallina', instr: 'Mantené apretado. El que suelta primero pierde… pero si explota con vos apretando, perdés vos. Si ni apretás, también.' },
+  ppt: { title: 'Piedra, papel o tijera', instr: 'Todos contra todos. Pierde el que suma menos.' },
+  reflejo: { title: 'El Picoteador', instr: 'Tocá cuando la luz se ponga roja. Antes, perdés.' },
+  gallina: { title: 'El Botón Gallina', instr: 'Apretá y aguantá. Suelta primero, pierde. Explota en tu mano, también.' },
 };
